@@ -1,0 +1,236 @@
+{
+  "sun": {
+    "nasa": "https://science.nasa.gov/sun/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/sun",
+    "sections": [
+      [
+        "At a glance",
+        "The Sun is the star at the heart of our solar system. Its gravity holds everything in orbit, from the biggest planets to the smallest bits of debris. It holds about 99.8% of the solar system’s mass."
+      ],
+      [
+        "Names",
+        "The Sun has many names in many cultures. The Latin word for it is “sol”, which gives us the word solar."
+      ],
+      [
+        "Why it shines",
+        "Deep in the core, hydrogen is fused into helium. That releases the energy that reaches us as light and heat. The core reaches about 15 million °C, while the surface is only about 5,500 °C."
+      ],
+      [
+        "Connection to Earth",
+        "The Sun and Earth drive the seasons, ocean currents, weather, climate, radiation belts and auroras. Its stream of charged particles, the solar wind, creates the northern and southern lights when it meets Earth’s magnetic field."
+      ],
+      [
+        "Culture",
+        "The Sun is central to myth and religion among the ancient Egyptians, the Aztecs, Native American tribes, the Chinese and many others. There are billions of stars like it in the Milky Way."
+      ]
+    ]
+  },
+  "mercury": {
+    "nasa": "https://science.nasa.gov/mercury/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/mercury",
+    "sections": [
+      [
+        "At a glance",
+        "Mercury is the smallest planet and the closest to the Sun, only slightly larger than Earth’s Moon. It is named for the swiftest of the ancient Roman gods."
+      ],
+      [
+        "Orbit and rotation",
+        "Mercury races around the Sun every 88 days, faster than any other planet. It spins slowly, once every 59 Earth days, so one full day-night cycle lasts 176 Earth days. Its axis is tilted by less than a degree, so it has no seasons."
+      ],
+      [
+        "Inside",
+        "Mercury is the second densest planet after Earth. Its large metallic core is about 85% of the planet’s radius and may be partly molten. The rocky shell above it is only about 400 km thick."
+      ],
+      [
+        "Surface and exosphere",
+        "The surface is covered in craters, plus cliffs hundreds of miles long that formed as the planet cooled and shrank. It has no real atmosphere, only a thin exosphere of atoms blasted off the surface. Days reach 430 °C and nights drop to −180 °C."
+      ],
+      [
+        "Exploration",
+        "Mariner 10 was the first spacecraft to visit. MESSENGER later orbited Mercury for four years, and BepiColombo, a joint ESA and JAXA mission, entered orbit around Mercury in November 2026. Water ice may hide in permanently shadowed craters at the poles."
+      ]
+    ]
+  },
+  "venus": {
+    "nasa": "https://science.nasa.gov/venus/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/venus",
+    "sections": [
+      [
+        "At a glance",
+        "Venus is the second planet from the Sun and our closest planetary neighbor. It is the hottest planet and is sometimes called Earth’s twin because the two are so close in size."
+      ],
+      [
+        "Orbit and rotation",
+        "One day on Venus (243 Earth days) is longer than its year (225 Earth days). It spins backward compared with most planets, so the Sun would rise in the west. It has no moons and no rings."
+      ],
+      [
+        "Atmosphere",
+        "The air is mostly carbon dioxide, with thick clouds of sulfuric acid. The pressure at the surface is crushing and traps heat in a runaway greenhouse effect. Surface temperatures are about 465 °C (870 °F), hot enough to melt lead."
+      ],
+      [
+        "Inside and surface",
+        "Like Earth, Venus has an iron core, a rocky mantle and a thin crust. Its surface has thousands of volcanoes and vast lava plains, and has no plate tectonics like Earth’s."
+      ],
+      [
+        "Exploration",
+        "Mariner 2 flew past in 1962 as the first successful interplanetary spacecraft. NASA’s Magellan used radar in the 1990s to map about 98% of the surface through the clouds."
+      ]
+    ]
+  },
+  "earth": {
+    "nasa": "https://science.nasa.gov/earth/facts/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/earth",
+    "sections": [
+      [
+        "At a glance",
+        "Earth is the third planet from the Sun and the fifth largest. It is the only place we know of that is inhabited by living things, and the only planet in the solar system with liquid water on its surface."
+      ],
+      [
+        "Name",
+        "Every other planet is named for a Greek or Roman god. Earth’s name is a Germanic word that simply means “the ground”, and is about 1,000 years old."
+      ],
+      [
+        "Orbit and seasons",
+        "Earth turns once every 23.9 hours and circles the Sun in 365.25 days, which is why we add a leap day every four years. Its axis is tilted 23.4 degrees, and this tilt creates the seasons."
+      ],
+      [
+        "Inside",
+        "Earth has four layers: a solid inner core of iron and nickel (about 5,400 °C), a liquid outer core, a thick mantle with the consistency of caramel, and a thin crust. The crust is about 30 km deep on land and about 5 km under the oceans."
+      ],
+      [
+        "Surface and atmosphere",
+        "Oceans cover about 71% of the surface and hold 97% of Earth’s water. The atmosphere is 78% nitrogen and 21% oxygen, shielding us from radiation and most meteoroids. Our magnetic field, made by the molten core, creates the auroras."
+      ]
+    ]
+  },
+  "mars": {
+    "nasa": "https://science.nasa.gov/mars/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/mars",
+    "sections": [
+      [
+        "At a glance",
+        "Mars is the fourth planet from the Sun and the seventh largest. It is dry, rocky and bitter cold, and it looks like a bright red point of light in the night sky. It is the only planet we know of inhabited entirely by robots."
+      ],
+      [
+        "Orbit and rotation",
+        "A Martian day lasts about 24.6 hours, close to Earth’s. A Martian year lasts about 687 Earth days. Its tilt gives it seasons, like Earth."
+      ],
+      [
+        "Inside",
+        "Like the other rocky planets, Mars has a core, a mantle and a crust. NASA’s InSight lander detected the first seismic waves ever seen to enter another planet’s core."
+      ],
+      [
+        "Surface and atmosphere",
+        "The surface is red from iron-rich dust and holds Olympus Mons, the tallest volcano in the solar system, and the huge canyon Valles Marineris. The thin atmosphere is mostly carbon dioxide. Evidence shows that Mars was once wetter and warmer."
+      ],
+      [
+        "Moons and exploration",
+        "Mars has two small moons, Phobos and Deimos. Viking 1 landed in 1976, and today the rovers Perseverance and Curiosity are searching for signs of ancient life."
+      ]
+    ]
+  },
+  "jupiter": {
+    "nasa": "https://science.nasa.gov/jupiter/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/jupiter",
+    "sections": [
+      [
+        "At a glance",
+        "Jupiter is the largest planet and a world of extremes. If it were a hollow shell, about 1,000 Earths could fit inside. It is more than twice as massive as all the other planets combined."
+      ],
+      [
+        "Orbit and rotation",
+        "Jupiter has the shortest day in the solar system, spinning once in about 9.9 hours. One orbit around the Sun takes about 12 Earth years."
+      ],
+      [
+        "Structure",
+        "Jupiter is a gas giant made mostly of hydrogen and helium, with no solid surface. It has the same ingredients as a star but never grew massive enough to ignite. Deeper down, the hydrogen becomes liquid and then metallic, around a core that may be dense or diluted."
+      ],
+      [
+        "Weather",
+        "Dark belts and light zones flow in opposite directions. The Great Red Spot is a storm bigger than Earth that has raged for hundreds of years, and NASA’s Juno found it reaches about 500 km below the cloud tops."
+      ],
+      [
+        "Moons and rings",
+        "Jupiter has more than 100 known moons, including the four large Galilean moons: Io, Europa, Ganymede, and Callisto. Europa may hide an ocean under its icy crust. Jupiter also has faint rings, found by Voyager 1 in 1979."
+      ]
+    ]
+  },
+  "saturn": {
+    "nasa": "https://science.nasa.gov/saturn/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/saturn",
+    "sections": [
+      [
+        "At a glance",
+        "Saturn is the second largest planet and the farthest one visible to the naked eye. It is famous for its rings, which are made mostly of water ice."
+      ],
+      [
+        "Orbit and rotation",
+        "A day on Saturn lasts about 10.7 hours, but a year lasts about 29 Earth years."
+      ],
+      [
+        "Structure",
+        "Like Jupiter, Saturn is a gas giant made mostly of hydrogen and helium. It is the only planet less dense than water, so a large enough bathtub would float it. Deep inside is a dense core under layers of liquid and metallic hydrogen."
+      ],
+      [
+        "Weather",
+        "Saturn’s winds are very fast, and its north pole has a hexagon-shaped storm. Its atmosphere is banded and often less colorful than Jupiter’s."
+      ],
+      [
+        "Moons and exploration",
+        "Saturn has hundreds of moons, including Titan, which has lakes of liquid methane, and Enceladus, which sprays water into space. NASA’s Cassini studied the system from 2004 to 2017, and its Huygens probe landed on Titan."
+      ]
+    ]
+  },
+  "uranus": {
+    "nasa": "https://science.nasa.gov/uranus/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/uranus",
+    "sections": [
+      [
+        "At a glance",
+        "Uranus is an ice giant, the seventh planet from the Sun and the third largest. It was the first planet found with a telescope, by William Herschel in 1781."
+      ],
+      [
+        "Orbit and rotation",
+        "Uranus is tilted about 98 degrees, so it rolls around the Sun on its side. A year lasts about 84 Earth years, and a day is about 17 hours."
+      ],
+      [
+        "Structure",
+        "Most of Uranus is a hot, dense fluid of “icy” materials, such as water, methane and ammonia, above a small rocky core. Its atmosphere is mostly hydrogen and helium, with some methane that makes it look blue-green."
+      ],
+      [
+        "Atmosphere",
+        "Uranus has the coldest atmosphere of any planet, dropping to about −224 °C, even though Neptune is farther out."
+      ],
+      [
+        "Moons, rings and exploration",
+        "Uranus has 13 known rings and dozens of moons named after characters from Shakespeare and Alexander Pope. Only one spacecraft has visited, Voyager 2 in 1986."
+      ]
+    ]
+  },
+  "neptune": {
+    "nasa": "https://science.nasa.gov/neptune/",
+    "eyes": "https://eyes.nasa.gov/apps/solar-system/#/neptune",
+    "sections": [
+      [
+        "At a glance",
+        "Neptune is the farthest planet from the Sun and an ice giant. It is too faint to see without a telescope, and it was found in 1846 through mathematical predictions."
+      ],
+      [
+        "Orbit and rotation",
+        "A day on Neptune lasts about 16 hours, but a year lasts about 165 Earth years. It completed its first orbit since its discovery in 2011."
+      ],
+      [
+        "Structure",
+        "Neptune is similar to Uranus: a hot, dense fluid of water, methane and ammonia above a small rocky core. Its deep blue color comes from methane in its atmosphere."
+      ],
+      [
+        "Weather",
+        "Neptune has the fastest winds in the solar system, over 1,200 mph (2,000 km/h). Dark storms appear and disappear, including the Great Dark Spot seen by Voyager 2."
+      ],
+      [
+        "Moons and exploration",
+        "Neptune’s largest moon, Triton, orbits backward and is probably a captured object from the Kuiper Belt, with geysers of nitrogen. Voyager 2 flew by in 1989, the only visit so far."
+      ]
+    ]
+  }
+}

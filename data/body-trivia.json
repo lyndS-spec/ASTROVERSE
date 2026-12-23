@@ -1,0 +1,74 @@
+{
+  "sun": [
+    "About 1.3 million Earths could fit inside the Sun.",
+    "Sunlight takes about eight minutes to reach Earth.",
+    "The Beatles wrote “Here Comes the Sun” in 1969, joining many songs about our star.",
+    "The Sun is not solid, so its equator spins faster than its poles.",
+    "On August 12, 2026, a total solar eclipse crossed Greenland, Iceland and Spain.",
+    "If you are Superman, the Sun’s yellow glow powers you up.",
+    "The Sun is a 4.5 billion-year-old yellow dwarf star."
+  ],
+  "mercury": [
+    "From Mercury, the Sun looks more than three times larger than it does from Earth.",
+    "Some of Mercury’s craters are named after famous artists, such as Dr. Seuss.",
+    "One day-night cycle on Mercury takes 176 Earth days, which is longer than two Mercury years.",
+    "In some places on Mercury, the Sun rises, sets, then rises again.",
+    "If Earth were a nickel, Mercury would be about the size of a blueberry.",
+    "Mercury may have water ice at its poles, hiding in craters that never see sunlight."
+  ],
+  "venus": [
+    "Venus is hotter than Mercury, even though Mercury is closer to the Sun.",
+    "A day on Venus is longer than its year.",
+    "On Venus, the Sun rises in the west.",
+    "NASA’s Magellan spacecraft mapped about 98% of Venus using radar.",
+    "Mariner 2 was the first spacecraft to successfully fly past another planet, and it flew by Venus."
+  ],
+  "earth": [
+    "Earth is the only planet in the solar system not named after a Greek or Roman god.",
+    "About 30 Earths could fit between us and the Moon.",
+    "Earth’s magnetic poles flip about every 300,000 years on average, though very irregularly.",
+    "Mauna Kea is taller than Mount Everest from base to peak, but most of it is underwater.",
+    "Earth’s longest mountain range is underwater, four times longer than the Andes, Rockies and Himalayas combined.",
+    "If the Sun were as tall as a front door, Earth would be the size of a nickel."
+  ],
+  "mars": [
+    "Mars is the only planet we know of that is inhabited entirely by robots.",
+    "Olympus Mons on Mars is the tallest volcano in the solar system.",
+    "Viking 1 sent back the first photos from Mars’s surface on July 20, 1976.",
+    "Perseverance has driven farther than any vehicle on another world.",
+    "Mars has two moons, Phobos and Deimos.",
+    "Curiosity has found organic molecules on Mars that had never been seen there before."
+  ],
+  "jupiter": [
+    "Jupiter has the shortest day of any planet, about 9.9 hours.",
+    "The Great Red Spot is bigger than Earth, and has raged for hundreds of years.",
+    "Jupiter is more than twice as massive as all the other planets put together.",
+    "Galileo discovered Jupiter’s four largest moons in 1610.",
+    "Jupiter is made of the same ingredients as a star, but it never got massive enough to ignite.",
+    "Jupiter has faint rings that Voyager 1 discovered in 1979."
+  ],
+  "saturn": [
+    "Saturn is less dense than water, so it would float in a big enough bath.",
+    "Saturn’s rings are made mostly of ice, ranging from tiny grains to huge chunks.",
+    "Saturn’s north pole has a storm shaped like a hexagon.",
+    "Cassini ended its mission in 2017 by diving into Saturn’s atmosphere.",
+    "Titan, Saturn’s largest moon, has lakes of liquid methane.",
+    "Enceladus shoots plumes of water into space from beneath its icy shell."
+  ],
+  "uranus": [
+    "Uranus rolls around the Sun on its side, tilted about 98 degrees.",
+    "Uranus was the first planet discovered using a telescope, in 1781.",
+    "Uranus is the coldest planet, with temperatures falling to about −224 °C.",
+    "One year on Uranus is about 84 Earth years.",
+    "Uranus’s moons are named after characters in Shakespeare and Pope.",
+    "Only Voyager 2 has ever visited Uranus, in 1986."
+  ],
+  "neptune": [
+    "Neptune was discovered in 1846 through math before anyone saw it.",
+    "Neptune has the fastest winds in the solar system, over 1,200 mph.",
+    "Neptune completed its first orbit since discovery in 2011, after 165 years.",
+    "Triton, Neptune’s largest moon, orbits backward.",
+    "Neptune is invisible to the naked eye.",
+    "Voyager 2 is the only spacecraft to have visited Neptune, in 1989."
+  ]
+}

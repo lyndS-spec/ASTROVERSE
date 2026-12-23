@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTROVERSE admin</title>
+  <style>
+    :root { --bg: #070a18; --panel: #0f1630; --line: #2a3a6a; --text: #e8eeff; --dim: #9aa8cf; --accent: #7fe8ff; --bad: #ff8a94; --good: #8dffb4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 Outfit, system-ui, sans-serif; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+    h1 { margin: 0; font: 500 1.4rem Unbounded, Outfit, system-ui, sans-serif; letter-spacing: 0.04em; }
+    h2 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+    a { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    button, select, input, textarea { font: inherit; color: inherit; }
+    button { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    nav button[aria-current="page"] { background: var(--accent); color: #04121a; border-color: var(--accent); font-weight: 600; }
+    button.primary { background: var(--accent); color: #04121a; border-color: var(--accent); font-weight: 600; }
+    button.danger:hover { border-color: var(--bad); color: var(--bad); }
+    .badge { display: inline-block; min-width: 1.4em; margin-left: 6px; padding: 0 6px; border-radius: 10px; background: var(--bad); color: #1a0509; font-size: 0.8rem; font-weight: 700; text-align: center; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+    .meta { color: var(--dim); font-size: 0.9rem; margin-bottom: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    textarea, input, select { width: 100%; background: #070c20; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+    textarea { min-height: 64px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; margin-bottom: 8px; align-items: start; }
+    label.field { display: block; margin: 14px 0 4px; color: var(--dim); font-size: 0.9rem; }
+    select.small { width: auto; }
+    .empty { color: var(--dim); }
+    .stat { display: grid; grid-template-columns: 110px 1fr 60px; gap: 12px; align-items: center; margin-bottom: 8px; }
+    .track { height: 12px; border-radius: 6px; background: #070c20; overflow: hidden; }
+    .fill { height: 100%; background: var(--accent); }
+    .nums { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .nums .card { flex: 1 1 160px; margin: 0; } .nums b { display: block; font-size: 1.8rem; }
+    #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 18px; border-radius: 10px; background: var(--panel); border: 1px solid var(--good); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    #toast.show { opacity: 1; } #toast.error { border-color: var(--bad); color: var(--bad); }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>ASTROVERSE admin</h1><a href="/">Back to the app</a></header>
+  <nav id="nav" aria-label="Admin sections"></nav>
+  <main id="main"></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+// Builds elements with textContent only, so nothing a visitor typed is ever treated as HTML.
+const h = (tag, props = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k.startsWith("on")) { if (v) el.addEventListener(k.slice(2), v); }
+    else if (k === "class") el.className = v;
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat().filter((x) => x != null));
+  return el;
+};
+
+async function api(path, method = "GET", body) {
+  const res = await fetch("/api/admin" + path, { method, headers: body ? { "content-type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  if (res.status === 204) return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+let toastTimer;
+function toast(message, error = false) {
+  const el = $("toast");
+  el.textContent = message;
+  el.className = "show" + (error ? " error" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.className = ""), 2600);
+}
+// Runs an action, shows the result, and redraws the page.
+const act = (fn, done) => async () => {
+  try { await fn(); toast(done); await show(); } catch (e) { toast(e.message, true); }
+};
+
+const state = { tab: "inbox", status: "pending", triviaBody: "", body: "sun" };
+let bodies = [];
+const tabs = [["inbox", "Suggestions"], ["trivia", "Trivia"], ["content", "Planet text"], ["stats", "Stats"]];
+
+const bodySelect = (value, { general = "General (no planet)", all = false, onchange } = {}) =>
+  h("select", { class: onchange ? "small" : "", onchange },
+    h("option", { value: "", selected: value === "" }, all ? "All" : general),
+    bodies.map((b) => h("option", { value: b.id, selected: b.id === value }, b.name)));
+
+async function drawNav() {
+  const { pendingSuggestions } = await api("/stats");
+  $("nav").replaceChildren(...tabs.map(([key, label]) =>
+    h("button", { "aria-current": state.tab === key ? "page" : false, onclick: () => { state.tab = key; show(); } },
+      label, key === "inbox" && pendingSuggestions ? h("span", { class: "badge" }, String(pendingSuggestions)) : null)));
+}
+
+const views = {
+  async inbox() {
+    const list = await api(`/suggestions?status=${state.status}`);
+    const filter = h("select", { class: "small", "aria-label": "Show", onchange: (e) => { state.status = e.target.value; show(); } },
+      ["pending", "approved", "rejected", "all"].map((s) => h("option", { value: s, selected: s === state.status }, s)));
+    return [
+      h("div", { class: "bar" }, h("h2", {}, "What visitors suggested"), filter),
+      list.length === 0 ? h("p", { class: "empty" }, "Nothing here.") : list.map((s) => {
+        const text = h("textarea", { "aria-label": "Suggested fact", maxlength: 300 }, s.text);
+        return h("div", { class: "card" },
+          h("div", { class: "meta" }, `${s.body_name || "General"} · ${s.created_at} UTC · ${s.status}`), text,
+          h("div", { class: "actions" },
+            s.status !== "approved" ? h("button", { class: "primary", onclick: act(() => api(`/suggestions/${s.id}/approve`, "POST", { text: text.value }), "Added to trivia") }, "Approve as trivia") : null,
+            s.status === "pending" ? h("button", { onclick: act(() => api(`/suggestions/${s.id}/reject`, "POST"), "Rejected") }, "Reject") : null,
+            h("button", { class: "danger", onclick: act(() => api(`/suggestions/${s.id}`, "DELETE"), "Deleted") }, "Delete")));
+      }),
+    ];
+  },
+
+  async trivia() {
+    const list = await api(`/trivia${state.triviaBody ? `?body=${state.triviaBody}` : ""}`);
+    const newText = h("textarea", { "aria-label": "New trivia", placeholder: "Write a fun fact (10 to 300 characters)", maxlength: 300 });
+    const newBody = bodySelect("");
+    return [
+      h("div", { class: "bar" }, h("h2", {}, `Trivia (${list.length})`),
+        bodySelect(state.triviaBody, { all: true, onchange: (e) => { state.triviaBody = e.target.value; show(); } })),
+      h("div", { class: "card" }, h("label", { class: "field" }, "Add a fact"), newText,
+        h("div", { class: "actions" }, newBody,
+          h("button", { class: "primary", onclick: act(async () => { await api("/trivia", "POST", { body: newBody.value || null, text: newText.value }); }, "Added") }, "Add"))),
+      list.map((t) => {
+        const text = h("textarea", { "aria-label": "Trivia text", maxlength: 300 }, t.text);
+        const body = bodySelect(t.body_id || "");
+        return h("div", { class: "card" }, text, h("div", { class: "actions" }, body,
+          h("button", { onclick: act(() => api(`/trivia/${t.id}`, "PUT", { body: body.value || null, text: text.value }), "Saved") }, "Save"),
+          h("button", { class: "danger", onclick: act(() => api(`/trivia/${t.id}`, "DELETE"), "Deleted") }, "Delete")));
+      }),
+    ];
+  },
+
+  async content() {
+    const b = bodies.find((x) => x.id === state.body) || bodies[0];
+    // Each editor is a list of two-input rows. collect() reads them back when you save.
+    const editor = (title, pairs, [a, bKey], longValue) => {
+      const box = h("div");
+      const add = (x = "", y = "") => {
+        const row = h("div", { class: "row" },
+          h("input", { "aria-label": `${title} ${a}`, value: x, maxlength: 80 }),
+          h(longValue ? "textarea" : "input", { "aria-label": `${title} ${bKey}`, value: longValue ? false : y, maxlength: longValue ? 1500 : 300 }, longValue ? y : null),
+          h("button", { class: "danger", "aria-label": "Remove row", onclick: () => row.remove() }, "Remove"));
+        box.append(row);
+      };
+      pairs.forEach(([x, y]) => add(x, y));
+      return {
+        el: h("div", {}, h("label", { class: "field" }, title), box, h("button", { onclick: () => add() }, "Add row")),
+        collect: () => [...box.children].map((r) => ({ [a]: r.children[0].value, [bKey]: r.children[1].value })),
+      };
+    };
+    const summary = h("textarea", { "aria-label": "Summary", maxlength: 500 }, b.summary);
+    const facts = editor("Quick facts", Object.entries(b.facts), ["label", "value"]);
+    const extra = editor("Overview tabs (Surface, Atmosphere, How it works)", Object.entries(b.tabs), ["label", "text"], true);
+    const about = editor("About sections", b.about.map((s) => [s.heading, s.text]), ["heading", "text"], true);
+    return [
+      h("div", { class: "bar" }, h("h2", {}, "Planet text"),
+        h("select", { class: "small", "aria-label": "Body", onchange: (e) => { state.body = e.target.value; show(); } },
+          bodies.map((x) => h("option", { value: x.id, selected: x.id === b.id }, x.name)))),
+      h("p", { class: "meta" }, "Layer sizes and colours are not edited here because they shape the 3D model."),
+      h("div", { class: "card" }, h("label", { class: "field" }, "Summary"), summary, facts.el, extra.el, about.el,
+        h("div", { class: "actions" }, h("button", { class: "primary", onclick: act(async () => {
+          await api(`/bodies/${b.id}`, "PUT", { summary: summary.value, facts: facts.collect(), tabs: extra.collect(), about: about.collect() });
+          bodies = await (await fetch("/api/bodies")).json();
+        }, "Saved. Visitors see it after a refresh.") }, "Save changes"))),
+    ];
+  },
+
+  async stats() {
+    const s = await api("/stats");
+    const top = Math.max(1, ...s.bodies.map((b) => b.views));
+    return [
+      h("h2", {}, "Activity"),
+      h("div", { class: "nums" },
+        h("div", { class: "card" }, h("b", {}, String(s.totalViews)), "close-ups opened"),
+        h("div", { class: "card" }, h("b", {}, String(s.pendingSuggestions)), "suggestions waiting"),
+        h("div", { class: "card" }, h("b", {}, String(s.triviaCount)), "trivia facts")),
+      s.bodies.map((b) => h("div", { class: "stat" }, h("span", {}, b.name),
+        h("div", { class: "track" }, h("div", { class: "fill", style: `width:${(b.views / top) * 100}%` })), h("span", {}, String(b.views)))),
+    ];
+  },
+};
+
+async function show() {
+  try {
+    if (!bodies.length) bodies = await (await fetch("/api/bodies")).json();
+    await drawNav();
+    $("main").replaceChildren(...[await views[state.tab]()].flat(Infinity));
+  } catch (e) { $("main").replaceChildren(h("p", { class: "empty" }, "Could not load: " + e.message)); }
+}
+show();
+</script>
+</body>
+</html>

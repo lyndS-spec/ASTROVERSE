@@ -1,0 +1,422 @@
+[
+  {
+    "id": "sun",
+    "name": "Sun",
+    "summary": "The star at the centre of our solar system.",
+    "color": "#ffb52e",
+    "orbit": 0,
+    "size": 1.3,
+    "period": 0,
+    "facts": {
+      "Diameter": "about 1,392,700 km",
+      "Gravity": "274 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Corona",
+        "from": 0.98,
+        "to": 1,
+        "color": "#fff1c4",
+        "info": "The outer atmosphere, over a million °C. It is seen during total solar eclipses. Drawn much smaller here."
+      },
+      {
+        "name": "Chromosphere",
+        "from": 0.96,
+        "to": 0.98,
+        "color": "#ff6b57",
+        "info": "A thin reddish layer above the visible surface."
+      },
+      {
+        "name": "Photosphere",
+        "from": 0.93,
+        "to": 0.96,
+        "color": "#ffd54a",
+        "info": "The visible surface, about 5,500 °C. The light we see comes from here."
+      },
+      {
+        "name": "Convective zone",
+        "from": 0.7,
+        "to": 0.93,
+        "color": "#ff9d2e",
+        "info": "Hot gas rises, cools and sinks, carrying energy outward."
+      },
+      {
+        "name": "Radiative zone",
+        "from": 0.25,
+        "to": 0.7,
+        "color": "#f2701d",
+        "info": "Energy moves outward as light and can take many thousands of years to cross it."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.25,
+        "color": "#fff6b0",
+        "info": "About 15 million °C. Hydrogen fuses into helium, powering the Sun’s light and heat."
+      }
+    ],
+    "tabs": {
+      "Surface": "No solid surface. The visible photosphere is grainy with rising gas and has darker, cooler sunspots.",
+      "Atmosphere": "Chromosphere and corona. A stream of particles called the solar wind flows outward.",
+      "How it works": "Fusion in the core turns hydrogen into helium. The energy travels out and lights and warms the planets."
+    }
+  },
+  {
+    "id": "mercury",
+    "name": "Mercury",
+    "summary": "The smallest planet and the closest to the Sun.",
+    "color": "#9a948c",
+    "orbit": 2.2,
+    "size": 0.22,
+    "period": 12,
+    "facts": {
+      "Diameter": "about 4,879 km",
+      "Moons": "0",
+      "Gravity": "3.7 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Crust",
+        "from": 0.97,
+        "to": 1,
+        "color": "#9b6b43",
+        "info": "A rocky, heavily cratered shell."
+      },
+      {
+        "name": "Mantle",
+        "from": 0.85,
+        "to": 0.97,
+        "color": "#c4452d",
+        "info": "A fairly thin layer of silicate rock."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.85,
+        "color": "#f5a623",
+        "info": "A huge iron core, about 85% of the planet’s radius."
+      }
+    ],
+    "tabs": {
+      "Surface": "Grey, rocky and covered in craters.",
+      "Atmosphere": "Almost none, only a very thin exosphere.",
+      "How it works": "With little air to hold heat, it swings from very hot days to very cold nights."
+    }
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "summary": "The hottest planet, wrapped in thick clouds.",
+    "color": "#d9b27c",
+    "orbit": 3.1,
+    "size": 0.35,
+    "period": 18,
+    "facts": {
+      "Diameter": "about 12,104 km",
+      "Moons": "0",
+      "Gravity": "8.9 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Crust",
+        "from": 0.95,
+        "to": 1,
+        "color": "#9b6b43",
+        "info": "Rocky crust covered in volcanic plains."
+      },
+      {
+        "name": "Mantle",
+        "from": 0.52,
+        "to": 0.95,
+        "color": "#c4452d",
+        "info": "Hot rock, thought to be similar to Earth’s."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.52,
+        "color": "#f5a623",
+        "info": "An iron-rich core. Whether it is liquid or solid is uncertain."
+      }
+    ],
+    "tabs": {
+      "Surface": "Volcanic plains and mountains under thick clouds.",
+      "Atmosphere": "Very thick carbon dioxide with sulfuric acid clouds.",
+      "How it works": "A runaway greenhouse effect traps heat at about 465 °C (870 °F)."
+    }
+  },
+  {
+    "id": "earth",
+    "name": "Earth",
+    "summary": "The third planet from the Sun and the only one known to support life.",
+    "color": "#2f6fb5",
+    "orbit": 4.1,
+    "size": 0.37,
+    "period": 24,
+    "facts": {
+      "Diameter": "about 12,756 km",
+      "Gravity": "9.8 m/s²",
+      "Moons": "1",
+      "Atmosphere": "mostly nitrogen and oxygen"
+    },
+    "layers": [
+      {
+        "name": "Crust",
+        "from": 0.955,
+        "to": 1,
+        "color": "#9b6b43",
+        "info": "Thin shell of solid rock, about 5 to 70 km thick. We live on it. Drawn thicker here so you can see it."
+      },
+      {
+        "name": "Mantle",
+        "from": 0.546,
+        "to": 0.955,
+        "color": "#c4452d",
+        "info": "Hot, mostly solid rock reaching about 2,890 km down. It flows very slowly and helps move tectonic plates."
+      },
+      {
+        "name": "Outer core",
+        "from": 0.192,
+        "to": 0.546,
+        "color": "#f08a24",
+        "info": "Liquid iron and nickel, about 2,890 to 5,150 km deep. Its motion creates Earth’s magnetic field."
+      },
+      {
+        "name": "Inner core",
+        "from": 0,
+        "to": 0.192,
+        "color": "#ffe08a",
+        "info": "A solid ball of mostly iron and nickel, about 5,400 °C, kept solid by enormous pressure."
+      }
+    ],
+    "tabs": {
+      "Surface": "Mostly ocean, with continents, mountains and deserts.",
+      "Atmosphere": "About 78% nitrogen and 21% oxygen.",
+      "How it works": "Liquid water, air and a magnetic field help make it habitable."
+    }
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "summary": "The red planet, coloured by iron oxide.",
+    "color": "#b8522f",
+    "orbit": 5.1,
+    "size": 0.28,
+    "period": 34,
+    "facts": {
+      "Diameter": "about 6,779 km",
+      "Moons": "2",
+      "Gravity": "3.7 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Crust",
+        "from": 0.95,
+        "to": 1,
+        "color": "#9b6b43",
+        "info": "Rocky crust coloured by iron oxide dust."
+      },
+      {
+        "name": "Mantle",
+        "from": 0.52,
+        "to": 0.95,
+        "color": "#c4452d",
+        "info": "Silicate rock, less active than Earth’s mantle."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.52,
+        "color": "#f5a623",
+        "info": "A liquid core of iron and nickel with lighter elements."
+      }
+    ],
+    "tabs": {
+      "Surface": "Dusty red ground with huge volcanoes and canyons.",
+      "Atmosphere": "Thin, mostly carbon dioxide.",
+      "How it works": "Thin air holds little heat. Winds raise dust storms that can cover the planet."
+    }
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "summary": "The largest planet, a gas giant.",
+    "color": "#c9a27a",
+    "orbit": 6.6,
+    "size": 0.8,
+    "period": 60,
+    "facts": {
+      "Diameter": "about 142,984 km",
+      "Moons": "115",
+      "Gravity": "24.8 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Atmosphere",
+        "from": 0.85,
+        "to": 1,
+        "color": "#d9c29a",
+        "info": "Mostly hydrogen and helium gas, with clouds at the top. It thickens gradually into liquid."
+      },
+      {
+        "name": "Liquid hydrogen",
+        "from": 0.6,
+        "to": 0.85,
+        "color": "#c99a5b",
+        "info": "Hydrogen squeezed into a liquid. There is no solid surface."
+      },
+      {
+        "name": "Metallic hydrogen",
+        "from": 0.25,
+        "to": 0.6,
+        "color": "#8f8fb0",
+        "info": "Pressure is so high that hydrogen conducts electricity, which helps create the magnetic field."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.25,
+        "color": "#7a5a48",
+        "info": "A “fuzzy” core of heavy elements mixed with hydrogen. Its edge is not sharp."
+      }
+    ],
+    "tabs": {
+      "Surface": "No solid surface, only layers of gas.",
+      "Atmosphere": "Hydrogen and helium with coloured cloud bands.",
+      "How it works": "Fast spin and internal heat drive strong winds and storms, including the Great Red Spot."
+    }
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "summary": "A gas giant famous for its rings.",
+    "color": "#d8c08a",
+    "orbit": 8.4,
+    "size": 0.68,
+    "period": 80,
+    "facts": {
+      "Diameter": "about 120,536 km",
+      "Moons": "293",
+      "Gravity": "10.4 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Atmosphere",
+        "from": 0.85,
+        "to": 1,
+        "color": "#d9c29a",
+        "info": "Mostly hydrogen and helium gas, with clouds at the top. It thickens gradually into liquid."
+      },
+      {
+        "name": "Liquid hydrogen",
+        "from": 0.6,
+        "to": 0.85,
+        "color": "#c99a5b",
+        "info": "Hydrogen squeezed into a liquid. There is no solid surface."
+      },
+      {
+        "name": "Metallic hydrogen",
+        "from": 0.25,
+        "to": 0.6,
+        "color": "#8f8fb0",
+        "info": "Pressure is so high that hydrogen conducts electricity, which helps create the magnetic field."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.25,
+        "color": "#7a5a48",
+        "info": "A diffuse core of rock, ice and hydrogen. Its edge is not sharp."
+      }
+    ],
+    "tabs": {
+      "Surface": "No solid surface.",
+      "Atmosphere": "Hydrogen and helium with pale cloud bands.",
+      "How it works": "Its rings are countless pieces of ice and rock, each orbiting the planet."
+    }
+  },
+  {
+    "id": "uranus",
+    "name": "Uranus",
+    "summary": "An ice giant that spins tipped on its side.",
+    "color": "#8fd3da",
+    "orbit": 10,
+    "size": 0.5,
+    "period": 105,
+    "facts": {
+      "Diameter": "about 51,118 km",
+      "Moons": "29",
+      "Gravity": "8.7 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Atmosphere",
+        "from": 0.8,
+        "to": 1,
+        "color": "#9fdbe0",
+        "info": "Hydrogen, helium and methane. Methane gives the planet its blue colour."
+      },
+      {
+        "name": "Icy mantle",
+        "from": 0.25,
+        "to": 0.8,
+        "color": "#3f7fc1",
+        "info": "A hot, dense fluid of water, ammonia and methane. Scientists call these “ices”."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.25,
+        "color": "#8a6a55",
+        "info": "A small rocky centre. Its details are still uncertain."
+      }
+    ],
+    "tabs": {
+      "Surface": "No solid surface.",
+      "Atmosphere": "Hydrogen, helium and methane.",
+      "How it works": "It is tipped about 98 degrees, giving very long seasons."
+    }
+  },
+  {
+    "id": "neptune",
+    "name": "Neptune",
+    "summary": "The farthest planet, with very strong winds.",
+    "color": "#3f66d1",
+    "orbit": 11.4,
+    "size": 0.48,
+    "period": 130,
+    "facts": {
+      "Diameter": "about 49,528 km",
+      "Moons": "16",
+      "Gravity": "11.2 m/s²"
+    },
+    "layers": [
+      {
+        "name": "Atmosphere",
+        "from": 0.8,
+        "to": 1,
+        "color": "#9fdbe0",
+        "info": "Hydrogen, helium and methane. Methane gives the planet its blue colour."
+      },
+      {
+        "name": "Icy mantle",
+        "from": 0.25,
+        "to": 0.8,
+        "color": "#3f7fc1",
+        "info": "A hot, dense fluid of water, ammonia and methane. Scientists call these “ices”."
+      },
+      {
+        "name": "Core",
+        "from": 0,
+        "to": 0.25,
+        "color": "#8a6a55",
+        "info": "A small rocky centre. Its details are still uncertain."
+      }
+    ],
+    "tabs": {
+      "Surface": "No solid surface.",
+      "Atmosphere": "Hydrogen, helium and methane.",
+      "How it works": "Heat from inside helps power some of the fastest winds in the solar system."
+    }
+  }
+]

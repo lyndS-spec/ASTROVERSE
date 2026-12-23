@@ -1,0 +1,20 @@
+{
+  "name": "astroverse",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "export": "node --disable-warning=ExperimentalWarning scripts/export-seed.js",
+    "reseed": "node --disable-warning=ExperimentalWarning scripts/reseed.js",
+    "check": "node --disable-warning=ExperimentalWarning scripts/preflight.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "aframe": "^1.8.0",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

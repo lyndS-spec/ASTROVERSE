@@ -1,0 +1,23 @@
+# Render Blueprint: New > Blueprint, then pick your GitHub repository.
+# Free plan: the database file resets whenever the service restarts, redeploys or wakes from sleep.
+# It rebuilds itself from data/*.json, so the app always works, but suggestions, view counts and admin edits are lost.
+# To keep them, use a paid plan with a persistent disk (see DEPLOY.md).
+services:
+  - type: web
+    name: astroverse
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: FORCE_HTTPS
+        value: "1"
+      - key: ADMIN_PASSWORD
+        generateValue: true   # Render invents one; read it in the dashboard under Environment

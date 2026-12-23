@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTROVERSE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="/vendor/aframe-v1.8.0.min.js"></script>
+  <script src="app.js"></script>
+  <script src="polish.js"></script>
+  <script src="extras.js"></script>
+  <script src="vr.js"></script>
+</head>
+<body>
+  <a-scene embedded xr-mode-ui="enabled: true" cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+    <a-sky color="#03040c"></a-sky>
+    <a-entity stars></a-entity>
+    <a-entity id="cam" camera position="0 0 20">
+      <!-- Gaze pointer for headsets without controllers; only switched on in VR -->
+      <a-entity id="gaze" visible="false" cursor="fuse: true; fuseTimeout: 1400" raycaster="objects: .clickable; far: 30; enabled: false"
+        position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02" material="shader: flat; color: #ffffff; opacity: 0.85"></a-entity>
+    </a-entity>
+    <a-entity id="leftHand" laser-controls="hand: left" raycaster="objects: .clickable; far: 30"></a-entity>
+    <a-entity id="rightHand" laser-controls="hand: right" raycaster="objects: .clickable; far: 30"></a-entity>
+    <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+    <a-entity light="type: directional; intensity: 1.5" position="-3 1 2"></a-entity>
+    <a-entity id="world">
+    <a-entity id="holder" drag-rotate>
+      <a-entity id="system" rotation="26 0 0"></a-entity>
+      <a-sphere id="focus" visible="false" radius="1.8" color="#2f6fb5"
+        segments-width="64" segments-height="64"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 40000; easing: linear"></a-sphere>
+    </a-entity>
+    </a-entity>
+  </a-scene>
+  <header><h1>ASTROVERSE</h1><p>Drag to turn, scroll to zoom, click a planet. Not to scale.</p></header>
+  <div id="home"><button class="arrow" aria-label="Hide or show the planet list">›</button><nav id="nav"></nav></div>
+  <div id="trivia"><p id="triviaText" aria-live="polite"></p><button id="triviaButton">Trivia</button> <button id="suggestButton">Suggest a fact</button></div>
+  <div id="menu" hidden><button class="arrow" aria-label="Hide or show the menu">‹</button><div id="tabs"></div></div>
+  <div id="side" hidden><button id="close">← Back</button>
+    <aside id="panel"><button class="arrow" aria-label="Hide or show the information">›</button>
+      <div class="content" aria-live="polite"><h2 id="name"></h2><p id="summary"></p><dl id="facts"></dl><div id="layers"></div></div></aside></div>
+  <svg id="lines" aria-hidden="true"><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></svg>
+  <div id="labels"></div>
+  <div id="welcome"><h2>ASTROVERSE</h2><p>Travel the solar system and look inside each world.</p><button id="start">Start exploring</button></div>
+</body>
+</html>
